@@ -1,0 +1,692 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.app-title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    width: 300px;
+    font-size: 14px;
+}
+
+.search-btn {
+    background: #3498db;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-btn:hover {
+    background: #2980b9;
+}
+
+/* Menu Ribbon */
+.menu-ribbon {
+    background: #ecf0f1;
+    border-top: 1px solid #bdc3c7;
+}
+
+.menu-tabs {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-tab {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-right: 1px solid #bdc3c7;
+    transition: background 0.3s;
+    color: #2c3e50;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-tab:hover {
+    background: #d5dbdb;
+}
+
+.menu-tab.active {
+    background: #3498db;
+    color: white;
+}
+
+.menu-tab.add-tab {
+    background: #27ae60;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    transition: all 0.3s;
+    padding: 0;
+}
+
+.menu-tab.add-tab:hover {
+    background: #229954;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+}
+
+.menu-tab.add-tab i {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Estilos para el botón de cerrar pestaña */
+.tab-close-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s;
+    margin-left: 8px;
+}
+
+.tab-close-btn:hover {
+    background: #c0392b;
+    transform: scale(1.1);
+}
+
+/* Estilos para el contenido de las pestañas */
+.tab-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Estilos para los headers de las nuevas pestañas */
+.tab-content .header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.tab-content .header-content {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.tab-content .app-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Estilos para la pestaña de inicio */
+.menu-tab[data-tab-id="inicio"] {
+    background: #3498db;
+    color: white;
+}
+
+.menu-tab[data-tab-id="inicio"].active {
+    background: #2980b9;
+}
+
+/* Formula Bar */
+.formula-bar {
+    background: #f8f9fa;
+    padding: 8px 20px;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.formula-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.formula-input {
+    flex: 1;
+    padding: 5px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: white;
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.segment {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+/* Search Criteria */
+.search-criteria {
+    background: #f8f9fa;
+    padding: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.criteria-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.criteria-row:last-child {
+    margin-bottom: 0;
+}
+
+.criteria-label {
+    min-width: 250px;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Estilos para las opciones de tipo de consulta */
+.criteria-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.radio-option:hover {
+    background-color: #e9ecef;
+}
+
+.radio-option input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.radio-option span {
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Estilos para las opciones de búsqueda */
+.search-option {
+    transition: all 0.3s ease;
+}
+
+/* Estilos para el textarea de múltiples pedidos */
+.textarea-container {
+    flex: 1;
+    position: relative;
+}
+
+.criteria-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.criteria-textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.criteria-textarea::placeholder {
+    color: #6c757d;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilos para los inputs de rango */
+.range-input {
+    min-width: 200px;
+}
+
+.input-with-icon {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.criteria-input {
+    flex: 1;
+    padding: 8px 12px;
+    padding-right: 35px;
+    border: 2px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    color: #6c757d;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.criteria-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.criteria-input.active {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+/* Results Table */
+.results-table {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+}
+
+.data-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    border-right: none;
+}
+
+.sap-header {
+    text-align: center;
+    background: #e3f2fd;
+}
+
+.sub-header th {
+    background: #e3f2fd;
+    font-size: 12px;
+    color: #1976d2;
+}
+
+.data-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+.data-table tbody tr:nth-child(even):hover {
+    background: #f1f3f4;
+}
+
+.summary-row {
+    background: #e8f5e8 !important;
+    font-weight: 600;
+}
+
+.summary-row:hover {
+    background: #d4edda !important;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-content {
+        padding: 15px;
+    }
+    
+    .criteria-label {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .search-input {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .criteria-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .criteria-label {
+        min-width: auto;
+    }
+    
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* Scrollbar personalizado */
+.results-table::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.results-table::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.results-table::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.results-table::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(100%); }
+}
+
+.segment {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Estilos para datos numéricos */
+.numeric-cell {
+    text-align: right;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+/* Estilos para fechas */
+.date-cell {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Estilos para códigos de material */
+.material-code {
+    font-family: 'Courier New', monospace;
+    color: #8e44ad;
+    font-weight: 600;
+}
+
+/* Estilos para controlar el ancho de las columnas */
+.data-table th:nth-child(5),
+.data-table td:nth-child(5) {
+    min-width: 300px;
+    max-width: 400px;
+    width: 300px;
+}
+
+/* Estilos específicos para la primera tabla (segmento 1) */
+.segment:first-child .data-table th:nth-child(5),
+.segment:first-child .data-table td:nth-child(5) {
+    min-width: 220px;
+    max-width: 220px;
+    width: 220px;
+}
+
+/* Estilos específicos para la segunda tabla (segmento 2) */
+.segment:last-child .data-table th:nth-child(6),
+.segment:last-child .data-table td:nth-child(6) {
+    min-width: 250px;
+    max-width: 250px;
+    width: 250px;
+}
+
+/* Estilos para la columna Total SAP (última columna de la primera tabla) */
+.segment:first-child .data-table th:last-child,
+.segment:first-child .data-table td:last-child {
+    min-width: 100px;
+    max-width: 100px;
+    width: 100px;
+} 
+
+/* Ajustes solicitados: reducir espacio entre campos en la consulta de la Tabla 1
+   y habilitar scroll vertical con cabecera inmovilizada */
+.segment:first-child .search-criteria {
+    padding: 12px 16px;
+}
+
+.segment:first-child .criteria-row {
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.segment:first-child .criteria-label {
+    min-width: 180px;
+}
+
+.segment:first-child .results-table {
+    max-height: 380px;
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+}
+
+/* Estilos para campos editables de Cantidad a Traspasar */
+.traspasar-input {
+    width: 80px !important;
+    text-align: center !important;
+    border: 1px solid #ddd !important;
+    border-radius: 4px !important;
+    padding: 4px 6px !important;
+    font-size: 12px !important;
+    background-color: #fff !important;
+    transition: all 0.3s ease !important;
+}
+
+.traspasar-input:focus {
+    outline: none !important;
+    border-color: #3498db !important;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2) !important;
+    background-color: #f8f9fa !important;
+}
+
+.traspasar-input:hover {
+    border-color: #bdc3c7 !important;
+    background-color: #f8f9fa !important;
+}
+
+.traspasar-input::placeholder {
+    color: #95a5a6 !important;
+    font-style: italic !important;
+}
+
+/* Estilos para campos editables en modo responsivo */
+@media (max-width: 768px) {
+    .traspasar-input {
+        width: 60px !important;
+        font-size: 11px !important;
+        padding: 3px 4px !important;
+    }
+}
+
+/* Estilos para campos editables en pestañas */
+.tab-content .traspasar-input {
+    width: 70px !important;
+    font-size: 11px !important;
+}
+
+/* Estilos para el botón Traspasar */
+.traspasar-button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    padding: 0 20px;
+}
+
+.traspasar-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.traspasar-btn:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.traspasar-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+.traspasar-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.traspasar-btn i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.traspasar-btn:hover i {
+    transform: rotate(180deg);
+}
+
+/* Estilos responsivos para el botón */
+@media (max-width: 768px) {
+    .traspasar-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    .traspasar-btn i {
+        font-size: 14px;
+    }
+}
+
+/* Estilos específicos para pestañas */
+.tab-content .traspasar-button-container {
+    margin-top: 12px;
+    padding: 0 15px;
+}
+
+.tab-content .traspasar-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+} 

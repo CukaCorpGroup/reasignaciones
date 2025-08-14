@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasignaciones - Sistema de Traspasos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+    
+    <!-- Librerías para generación de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+        .header-content h1 {
+            margin: 0;
+        }
+        
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .clear-all-btn {
+            background: #e74c3c;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .clear-all-btn:hover {
+            background: #c0392b;
+        }
+        
+        .export-btn {
+            background: #f39c12;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+                 .export-btn:hover {
+             background: #e67e22;
+         }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="app-title">Reasignaciones</h1>
+            <!-- Botones del header se agregarán aquí dinámicamente -->
+                         <div class="header-buttons">
+                 <button class="clear-all-btn" onclick="clearAllTables()">Limpiar Todo</button>
+                 <button class="export-btn" onclick="exportToCSV()">Exportar CSV</button>
+             </div>
+        </div>
+        <nav class="menu-ribbon">
+            <ul class="menu-tabs">
+                <li class="menu-tab active" data-tab-id="inicio">Inicio</li>
+                <li class="menu-tab add-tab">
+                    <i class="fas fa-plus"></i>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Primer Segmento: Consulta por Material/Orden -->
+        <section class="segment">
+            <div class="search-criteria">
+                <div class="criteria-row">
+                    <label class="criteria-label">Consultar por Material:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input" placeholder="Ingrese código de material">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                <div class="criteria-row">
+                    <label class="criteria-label">Consultar por Descripción de Material:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input" placeholder="Ingrese descripción">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                <div class="criteria-row">
+                    <label class="criteria-label">Consultar por Orden de Fabricación:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input" placeholder="Ingrese orden de fabricación">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                <div class="criteria-row">
+                    <label class="criteria-label">Consultar por Proforma:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input" placeholder="Ingrese número de proforma">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                <div class="criteria-row">
+                    <label class="criteria-label">Consultar por Lote Secundario:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input" placeholder="Ingrese lote secundario">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-table">
+                <table class="data-table">
+                    <thead>
+                        <tr class="sub-header">
+                            <th>Fecha de Producción</th>
+                            <th>N°Proforma/N° Pedido/N°Orden de Stock</th>
+                            <th>Material</th>
+                            <th>Orden de Producción</th>
+                            <th>Descripción</th>
+                            <th>Lote Primario</th>
+                            <th>Lote Secundario</th>
+                            <th>UMB</th>
+                            <th>Total Mbz Task</th>
+                            <th>SAP Libre Utilización</th>
+                            <th>SAP Bloqueado</th>
+                            <th>Total SAP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="segment1-results">
+                        <!-- Los datos se cargarán dinámicamente -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="summary-row">
+                            <td colspan="8"><strong>Total</strong></td>
+                            <td><strong id="total-mbz">21.520</strong></td>
+                            <td><strong id="total-libre">12.635</strong></td>
+                            <td><strong id="total-bloqueado">8.736</strong></td>
+                            <td><strong id="total-sap">21.371</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- Segundo Segmento: Consulta por N° de Pedido -->
+        <section class="segment">
+            <div class="search-criteria">
+                <div class="criteria-row">
+                    <label class="criteria-label">Tipo de Consulta:</label>
+                    <div class="criteria-options">
+                        <label class="radio-option">
+                            <input type="radio" name="searchType" value="single" checked>
+                            <span>Pedido Único</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="searchType" value="range">
+                            <span>Rango de Pedidos</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="searchType" value="multiple">
+                            <span>Múltiples Pedidos</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Opción: Pedido Único -->
+                <div class="criteria-row search-option" id="single-search">
+                    <label class="criteria-label">N° de Pedido:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input" placeholder="Ingrese número de pedido">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                
+                <!-- Opción: Rango de Pedidos -->
+                <div class="criteria-row search-option" id="range-search" style="display: none;">
+                    <label class="criteria-label">Desde:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input range-input" placeholder="Pedido inicial">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <label class="criteria-label">Hasta:</label>
+                    <div class="input-with-icon">
+                        <input type="text" class="criteria-input range-input" placeholder="Pedido final">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                </div>
+                
+                <!-- Opción: Múltiples Pedidos -->
+                <div class="criteria-row search-option" id="multiple-search" style="display: none;">
+                    <label class="criteria-label">Pedidos (uno por línea):</label>
+                    <div class="textarea-container">
+                        <textarea class="criteria-textarea" placeholder="Ingrese un pedido por línea&#10;Ejemplo:&#10;4512118&#10;4512119&#10;4512120"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-table">
+                <table class="data-table">
+                    <thead>
+                        <tr class="sub-header">
+                            <th>N° Pedido</th>
+                            <th>Posición</th>
+                            <th>N° Proforma</th>
+                            <th>Cliente</th>
+                            <th>Material</th>
+                            <th>Descripción</th>
+                            <th>País Desti</th>
+                            <th>Cantidad Pedid</th>
+                            <th>UMB</th>
+                            <th>Cantidad a Traspasar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="segment2-results">
+                        <!-- Los datos se cargarán dinámicamente -->
+                    </tbody>
+                </table>
+                <div class="traspasar-button-container">
+                    <button type="button" class="traspasar-btn" id="traspasar-btn">
+                        <i class="fas fa-exchange-alt"></i>
+                        Traspasar
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html> 
